@@ -1,10 +1,11 @@
-from app.repositories.purchases import PurchaseRepository
+
+
 from app.schemes.purchases import SPurchaseAdd, SPurchaseGet, SPurchaseUpdate
 from app.services.base import BaseService
 
 
 class PurchaseService(BaseService):
-    repository = PurchaseRepository()
+    
 
     async def create_purchase(self, purchase_data: SPurchaseAdd) -> SPurchaseGet:
         purchase = await self.repository.create(purchase_data.model_dump())
