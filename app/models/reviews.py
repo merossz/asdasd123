@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING
 from sqlalchemy import Integer, String, DateTime, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy.orm import relationship
 from app.database.database import Base
 from datetime import datetime
 
@@ -13,14 +14,14 @@ if TYPE_CHECKING:
 class Reviews(Base):
     __tablename__ = "reviews"
 
-    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    rating: Mapped[int] = mapped_column(Integer)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
-    purchase_id: Mapped[int] = mapped_column(ForeignKey("purchases.id"))
-    image_id: Mapped[int] = mapped_column(ForeignKey("image_url.id"), nullable=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    rating = Column(Integer)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    purchase_id = Column(Integer, ForeignKey("purchases.id"))
+    image_id = Column(Integer, ForeignKey("image_url.id"), nullable=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
 
     # Связи с другими моделями
-    purchase: Mapped["PurchaseModel"] = relationship("PurchaseModel", back_populates="reviews")
-    image: Mapped["ImageUrlModel"] = relationship("ImageUrlModel", back_populates="reviews")
-    user: Mapped["UserModel"] = relationship("UserModel", back_populates="reviews")
+    purchase = relationship("PurchaseModel", back_populates="reviews")
+    image = relationship("ImageUrlModel", back_populates="reviews")
+    user = relationship("UserModel", back_populates="reviews")

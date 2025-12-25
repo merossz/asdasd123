@@ -29,6 +29,7 @@ async def create_new_role(
 @router.get("/roles", summary="Получение списка ролей")
 async def get_all_roles(
     db: DBDep,
+    is_admin: IsAdminDep,# добавили это
 ) -> list[SRoleGet]:
     return await RoleService(db).get_roles()
 

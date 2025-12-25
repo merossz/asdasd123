@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     
     @property
     def get_db_url(self):
-        return f"sqlite+aiosqlite:///{self.DB_NAME}"
+        return f"sqlite:///{self.DB_NAME}"
 
     @property
     def auth_data(self):
