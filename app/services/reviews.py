@@ -1,15 +1,16 @@
-from app.repositories.reviews import ReviewRepository
+
 from app.schemes.reviews import SReviewAdd, SReviewGet, SReviewUpdate
 from app.services.base import BaseService
 
 
 class ReviewService(BaseService):
-    repository = ReviewRepository()
-
+   
     async def create_review(self, review_data: SReviewAdd) -> SReviewGet:
-        review = await self.repository.create(review_data.model_dump())
-        return SReviewGet.model_validate(review)
-
+        review = await self.db.reviews.add(review_data)
+        return review
+    
+    
+    #остальное переделать
     async def get_review(self, review_id: int) -> SReviewGet:
         review = await self.repository.get_by_id(review_id)
         return SReviewGet.model_validate(review)
